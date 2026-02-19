@@ -182,30 +182,6 @@ Primary role: route query to best specialist agent(s) and return unified answer.
 
 ---
 
-## ⚙️ Development workflow
-
-### Run quick syntax check
-
-```bash
-".venv/bin/python" -m compileall src
-```
-
-### Run a quick orchestrator smoke test
-
-```bash
-".venv/bin/python" -c "import sys; sys.path.insert(0,'src'); from agents.orchestrator import research_orchestrator; print(research_orchestrator('List 2 recent transformer papers with links'))"
-```
-
----
-
-## 🔒 Notes and best practices
-
-- Avoid committing `.env` to Git
-- Keep API keys scoped and rotated
-- For reproducible Docker builds, pin base/tool image tags (instead of `latest`)
-
----
-
 ## ✅ Current status summary
 
 This project currently provides:
