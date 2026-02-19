@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arxiv-search-agent"
+version = "0.1.0"
+description = "Web search agent for arXiv papers using strands-agents"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "strands-agents>=1.26.0",
+    "strands-agents-tools>=0.2.20",
+    "arxiv>=2.1.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "requests>=2.31.0",
+    "openai>=2.21.0",
+    "streamlit>=1.30.0",
+]
+
+[tool.setuptools]
+packages = ["agents"]
+py-modules = ["models", "schema"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+# Optional: Add these when you integrate with real APIs
+web-apis = [
+    "serpapi>=0.1.0",  # For Google Scholar
+    "semanticscholar>=0.8.0",  # For Semantic Scholar
+    "scholarly>=1.7.0",  # Alternative Google Scholar
+]
